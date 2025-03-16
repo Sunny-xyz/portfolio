@@ -1,8 +1,8 @@
-<nav class="navbar">
-  <ul>
-    <li><%= link_to "Home", root_path %></li>
-    <li><%= link_to "Projects", projects_path %></li>
-    <li><%= link_to "About", about_path %></li>
-    <li><%= link_to "Contact", contact_path %></li>
+<nav class="sticky top-0 bg-white z-50">
+  <ul class="flex space-x-4">
+    <li><%= link_to "Home", root_path, class: "hover:text-blue-500" %></li>
+    <li><%= link_to "Projects", projects_path, class: "hover:text-blue-500" %></li>
+    <li><%= link_to "About", about_path, class: "hover:text-blue-500" %></li>
+    <li><%= link_to "Contact", contact_path, class: "hover:text-blue-500" %></li>
   </ul>
 </nav>
