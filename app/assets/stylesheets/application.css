@@ -14,3 +14,20 @@
 body {
     color: #FFFFFF;
 }
+#typing-container {
+  display: inline-block; /* Makes the container shrink to fit the text */
+}
+
+#typing-container::after {
+  content: '|';
+  display: inline;         /* Ensures the cursor stays inline */
+  vertical-align: bottom;  /* Adjust this value as needed to line up with the text */
+  animation: blink 0.8s infinite;
+  margin-left: 5px;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+ 
