@@ -1,8 +1,7 @@
-/* Center the terminal window on the page */
 html, body {
   height: 100%;
   margin: 0;
-  background: #d3d3d3; /* A light grey background similar to macOS */
+  background: #d3d3d3;
   font-family: Menlo, Monaco, "Courier New", monospace;
 }
 
@@ -13,7 +12,6 @@ html, body {
   height: 100%;
 }
 
-/* Terminal window style */
 .terminal {
   width: 600px;
   background: #1e1e1e;
@@ -22,7 +20,6 @@ html, body {
   overflow: hidden;
 }
 
-/* Terminal header with macOS window controls */
 .terminal-header {
   background: #f0f0f0;
   padding: 8px;
@@ -62,34 +59,71 @@ html, body {
   color: #333;
 }
 
-/* Terminal body with typical dark terminal background */
 .terminal-body {
+  position: relative;
   padding: 16px;
   background: #000;
   color: #fff;
   min-height: 300px;
 }
 
-/* Greeting text style */
-.greeting {
+#greeting {
   margin: 0 0 16px 0;
   font-size: 20px;
 }
 
-/* Typing container and blinking cursor */
-#typing-container {
-  display: inline-block;
+/* Command-line container styling */
+#command-line-container {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
 }
 
-#typing-container::after {
-  content: '|';
-  display: inline;
-  vertical-align: bottom;
+.command-prompt {
+  margin-right: 8px;
+  font-size: 16px;
+}
+
+#command-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #fff;
+  font-size: 16px;
+  font-family: inherit;
+}
+
+/* Optional custom blinking cursor styling */
+#custom-cursor {
+  position: absolute;
+  width: 2px;
+  height: 1em;
+  background: #fff;
   animation: blink 0.8s infinite;
-  margin-left: 5px;
+  left: 0;
+  top: 0;
 }
 
 @keyframes blink {
   0%, 100% { opacity: 1; }
   50% { opacity: 0; }
+}
+
+@keyframes terminalLaunch {
+  0% {
+    opacity: 0;
+    transform: scale(0.7) translateY(-50px);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.05) translateY(10px);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Apply the launch animation to the terminal container */
+#terminal-container {
+  animation: terminalLaunch 0.8s ease-out;
 }
