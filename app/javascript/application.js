@@ -1,18 +1,34 @@
-// Configure your import map in config/importmap.rb. Read more: https://github.com/rails/importmap-rails
 import "@hotwired/turbo-rails"
 import "controllers"
 import Typed from "typed.js";
 
 document.addEventListener("DOMContentLoaded", () => {
-  const options = {
-    strings: ["A Software Developer", "A Maths Graduate", "A learner"],
+  const introOptions = {
+    strings: ["A Software Developer, a Maths Graduate, and most importantly, an enthusiastic learner."],
     typeSpeed: 50,
-    backSpeed: 30,
-    backDelay: 1500,
-    loop: true,
-    showCursor: false,
+    showCursor: true,
     cursorChar: '|',
+    onComplete: () => {
+      const promptContainer = document.getElementById('prompt-container');
+      promptContainer.textContent = "see projects? [y/n]?";
+
+      const handleKeyPress = (event) => {
+        if (event.key.toLowerCase() === 'y') {
+          document.removeEventListener('keydown', handleKeyPress);
+          const terminalContainer = document.getElementById('terminal-container');
+          terminalContainer.classList.add('break-open');
+          setTimeout(() => {
+            Turbo.visit("/projects");
+          }, 1000);
+        } else if (event.key.toLowerCase() === 'n') {
+          document.removeEventListener('keydown', handleKeyPress);
+          promptContainer.textContent = "No worries, feel free to explore.";
+        }
+      };
+
+      document.addEventListener('keydown', handleKeyPress);
+    }
   };
 
-  new Typed('#typing-container', options);
+  new Typed('#typing-container', introOptions);
 });

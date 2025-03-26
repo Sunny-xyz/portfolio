@@ -1,27 +1,90 @@
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
+/* Center the terminal window on the page */
+html, body {
+  height: 100%;
+  margin: 0;
+  background: #d3d3d3; /* A light grey background similar to macOS */
+  font-family: Menlo, Monaco, "Courier New", monospace;
 }
 
-.fade-in {
-    animation: fadeIn 2s ease-in;
+.terminal-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
 }
 
-body {
-    color: #FFFFFF;
+/* Terminal window style */
+.terminal {
+  width: 600px;
+  background: #1e1e1e;
+  border-radius: 8px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
 }
+
+/* Terminal header with macOS window controls */
+.terminal-header {
+  background: #f0f0f0;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+}
+
+.window-controls {
+  display: flex;
+  gap: 8px;
+  margin-left: 8px;
+}
+
+.control {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.control.red {
+  background: #ff605c;
+}
+
+.control.yellow {
+  background: #ffbd44;
+}
+
+.control.green {
+  background: #00ca4e;
+}
+
+.terminal-title {
+  flex-grow: 1;
+  text-align: center;
+  font-size: 14px;
+  color: #333;
+}
+
+/* Terminal body with typical dark terminal background */
+.terminal-body {
+  padding: 16px;
+  background: #000;
+  color: #fff;
+  min-height: 300px;
+}
+
+/* Greeting text style */
+.greeting {
+  margin: 0 0 16px 0;
+  font-size: 20px;
+}
+
+/* Typing container and blinking cursor */
 #typing-container {
-  display: inline-block; /* Makes the container shrink to fit the text */
+  display: inline-block;
 }
 
 #typing-container::after {
   content: '|';
-  display: inline;         /* Ensures the cursor stays inline */
-  vertical-align: bottom;  /* Adjust this value as needed to line up with the text */
+  display: inline;
+  vertical-align: bottom;
   animation: blink 0.8s infinite;
   margin-left: 5px;
 }
@@ -30,4 +93,3 @@ body {
   0%, 100% { opacity: 1; }
   50% { opacity: 0; }
 }
- 
