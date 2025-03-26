@@ -9,8 +9,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Initialize Typed.js for the introduction text
   const introOptions = {
-    strings: ["A Software Developer, a Maths Graduate, and most importantly, an enthusiastic learner."],
-    typeSpeed: 50,
+    strings: ["A Software Developer, a Maths Graduate, and most importantly, someone who loves to learn."],
+    typeSpeed: 20,
     showCursor: false,
     onComplete: () => {
       // Optionally display an initial prompt message above the command line
