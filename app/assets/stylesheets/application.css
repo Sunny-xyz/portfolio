@@ -111,19 +111,22 @@ html, body {
 
 @keyframes terminalLaunch {
   0% {
+    transform: scale(0.5);
     opacity: 0;
-    transform: scale(0.7) translateY(-50px);
   }
   60% {
+    transform: scale(1.1);
     opacity: 1;
-    transform: scale(1.05) translateY(10px);
+  }
+  80% {
+    transform: scale(0.95);
   }
   100% {
-    transform: scale(1) translateY(0);
+    transform: scale(1);
   }
 }
 
-/* Apply the launch animation to the terminal container */
-#terminal-container {
-  animation: terminalLaunch 0.8s ease-out;
+.terminal {
+  /* Other existing styles... */
+  animation: terminalLaunch 0.8s ease-out forwards;
 }
