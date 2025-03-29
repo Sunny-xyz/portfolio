@@ -2,7 +2,7 @@ import "@hotwired/turbo-rails"
 import "controllers"
 import Typed from "typed.js";
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("turbo:load", () => {
   const terminalOutput = document.getElementById('terminal-output');
   const commandLineContainer = document.getElementById('command-line-container');
   const commandInput = document.getElementById('command-input');
