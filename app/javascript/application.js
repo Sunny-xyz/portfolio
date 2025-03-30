@@ -9,7 +9,7 @@ document.addEventListener("turbo:load", () => {
     const terminalOutput = document.getElementById('terminal-output');
     const commandLineContainer = document.getElementById('command-line-container');
     const commandInput = document.getElementById('command-input');
-
+  
     const introOptions = {
       strings: ["A Software Developer, a Maths Graduate, and most importantly, someone who loves to learn."],
       typeSpeed: 20,
@@ -73,31 +73,97 @@ document.addEventListener("turbo:load", () => {
     new Typed('#typing-container', introOptions);
   }
 
-  // Projects Page: Fade in sections when they enter view
+  // Projects Page Slider Navigation (only runs on pages with .project-section)
   const projectSections = document.querySelectorAll('.project-section');
   if (projectSections.length > 0) {
-    const observer = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in-view');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.3 });
+    let currentIndex = 0;
+    const total = projectSections.length;
     
-    projectSections.forEach(section => observer.observe(section));
-
-    // Dynamic gradient movement on scroll
-    window.addEventListener('scroll', () => {
-      projectSections.forEach(section => {
-        const rect = section.getBoundingClientRect();
-        // Calculate a progress value (0 when out of view, up to 1 when fully visible)
-        let progress = (window.innerHeight - rect.top) / window.innerHeight;
-        progress = Math.max(0, Math.min(1, progress));
-        // Map progress to a background-position shift from 50% to 100%
-        const position = 50 + progress * 50;
-        section.style.backgroundPosition = `${position}% 50%`;
-      });
+    // Navigation buttons
+    const nextBtn = document.querySelector('.next-btn');
+    const prevBtn = document.querySelector('.prev-btn');
+    
+    // Helper to update button visibility
+    function updateNavButtons() {
+      if (prevBtn) {
+        prevBtn.style.display = currentIndex === 0 ? "none" : "block";
+      }
+      if (nextBtn) {
+        nextBtn.style.display = currentIndex === total - 1 ? "none" : "block";
+      }
+    }
+    
+    // Initialize: First project is active; others are off-screen to the right.
+    projectSections.forEach((section, idx) => {
+      if (idx === 0) {
+        section.classList.add('active');
+        section.style.transform = 'translateX(0)';
+      } else {
+        section.classList.remove('active');
+        section.style.transform = 'translateX(100%)';
+      }
+    });
+    
+    updateNavButtons();
+    
+    // Function to go to next project (if available)
+    function goToNext() {
+      if (currentIndex < total - 1) {
+        const currentSection = projectSections[currentIndex];
+        currentSection.classList.remove('active');
+        currentSection.classList.add('slide-out-left');
+        currentSection.style.transform = 'translateX(-100%)';
+        
+        const nextIndex = currentIndex + 1;
+        const nextSection = projectSections[nextIndex];
+        nextSection.classList.remove('slide-out-left', 'slide-out-right');
+        nextSection.classList.add('active');
+        void nextSection.offsetWidth; // Force reflow for transition
+        nextSection.style.transform = 'translateX(0)';
+        
+        currentIndex = nextIndex;
+        updateNavButtons();
+      }
+    }
+    
+    // Function to go to previous project (if available)
+    function goToPrev() {
+      if (currentIndex > 0) {
+        const currentSection = projectSections[currentIndex];
+        currentSection.classList.remove('active');
+        currentSection.classList.add('slide-out-right');
+        currentSection.style.transform = 'translateX(100%)';
+        
+        const prevIndex = currentIndex - 1;
+        const prevSection = projectSections[prevIndex];
+        prevSection.classList.remove('slide-out-left', 'slide-out-right');
+        prevSection.classList.add('active');
+        void prevSection.offsetWidth;
+        prevSection.style.transform = 'translateX(0)';
+        
+        currentIndex = prevIndex;
+        updateNavButtons();
+      }
+    }
+    
+    // Next button event listener
+    if (nextBtn) {
+      nextBtn.addEventListener('click', goToNext);
+    }
+    
+    // Prev button event listener
+    if (prevBtn) {
+      prevBtn.addEventListener('click', goToPrev);
+    }
+    
+    // Arrow key navigation for slider
+    document.addEventListener('keydown', (e) => {
+      if (e.key === "ArrowRight" && nextBtn && nextBtn.style.display !== "none") {
+        goToNext();
+      }
+      if (e.key === "ArrowLeft" && prevBtn && prevBtn.style.display !== "none") {
+        goToPrev();
+      }
     });
   }
 });

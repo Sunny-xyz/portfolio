@@ -5,7 +5,7 @@ html, body {
   font-family: Menlo, Monaco, "Courier New", monospace;
 }
 
-/* Terminal Styles (existing) */
+/* Terminal Styles (unchanged) */
 .terminal-wrapper {
   display: flex;
   align-items: center;
@@ -42,17 +42,9 @@ html, body {
   display: inline-block;
 }
 
-.control.red {
-  background: #ff605c;
-}
-
-.control.yellow {
-  background: #ffbd44;
-}
-
-.control.green {
-  background: #00ca4e;
-}
+.control.red { background: #ff605c; }
+.control.yellow { background: #ffbd44; }
+.control.green { background: #00ca4e; }
 
 .terminal-title {
   flex-grow: 1;
@@ -110,29 +102,19 @@ html, body {
 }
 
 @keyframes terminalLaunch {
-  0% {
-    transform: scale(0.5);
-    opacity: 0;
-  }
-  60% {
-    transform: scale(1.1);
-    opacity: 1;
-  }
-  80% {
-    transform: scale(0.95);
-  }
-  100% {
-    transform: scale(1);
-  }
+  0% { transform: scale(0.5); opacity: 0; }
+  60% { transform: scale(1.1); opacity: 1; }
+  80% { transform: scale(0.95); }
+  100% { transform: scale(1); }
 }
 
-/* Projects Page Styling */
+/* Projects Page Slider Styles */
 .projects-container {
   width: 100%;
-  overflow-x: hidden;
-  background: #d3d3d3;
-  padding: 0;
+  overflow: hidden; /* disable scrolling between projects */
   margin: 0;
+  padding: 0;
+  position: relative;
 }
 
 .projects-heading {
@@ -140,43 +122,85 @@ html, body {
   padding: 2rem 0;
   font-size: 3rem;
   color: #333;
+  position: relative;
+  z-index: 10;
+}
+
+.projects-content {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
 }
 
 .project-section {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out, background-position 0.5s ease-out;
-  background-size: 200% 200%;
-  background-position: 50% 50%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s ease-in-out;
 }
 
-.project-section.in-view {
-  opacity: 1;
-  transform: translateY(0);
+/* By default, non-active cards are off-screen to the right */
+.project-section:not(.active) {
+  transform: translateX(100%);
 }
 
-/* Each project gets a different gradient */
+/* Active card is in view */
+.project-section.active {
+  transform: translateX(0);
+  z-index: 2;
+}
+
+/* When sliding out, the card moves off-screen */
+.project-section.slide-out-left {
+  transform: translateX(-100%);
+  z-index: 1;
+}
+.project-section.slide-out-right {
+  transform: translateX(100%);
+  z-index: 1;
+}
+
+/* Unique Gradient Backgrounds */
 #project-1 {
   background: linear-gradient(45deg, #ff9a9e, #fad0c4);
 }
-
 #project-2 {
   background: linear-gradient(45deg, #a18cd1, #fbc2eb);
 }
-
 #project-3 {
   background: linear-gradient(45deg, #ffecd2, #fcb69f);
 }
 
-/* Styling for the project content */
 .project-content {
   background: rgba(255, 255, 255, 0.8);
   padding: 2rem;
   border-radius: 8px;
   text-align: center;
   max-width: 600px;
+  margin: auto;
+  position: relative;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Navigation Button Styles */
+.project-navigation {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 20;
+  display: flex;
+  gap: 10px;
+}
+
+.project-navigation .prev-btn,
+.project-navigation .next-btn {
+  background: #1e1e1e;
+  color: #fff;
+  border: none;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  border-radius: 4px;
 }
