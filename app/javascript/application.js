@@ -43,8 +43,12 @@ document.addEventListener("turbo:load", () => {
                   responseLine.textContent = responseText;
                   terminalOutput.appendChild(responseLine);
                 }
+                // Trigger fade-out transition on the homepage container
                 const terminalContainer = document.getElementById('terminal-container');
-                if (terminalContainer) terminalContainer.classList.add('break-open');
+                if (terminalContainer) {
+                  terminalContainer.classList.add('fade-out');
+                }
+                // Redirect after fade-out animation
                 setTimeout(() => {
                   Turbo.visit("/projects");
                 }, 1000);
@@ -93,11 +97,16 @@ document.addEventListener("turbo:load", () => {
       }
     }
     
-    // Initialize: First project is active; others are off-screen to the right.
+    // Initialize: Animate the first project card in from the right.
     projectSections.forEach((section, idx) => {
       if (idx === 0) {
         section.classList.add('active');
-        section.style.transform = 'translateX(0)';
+        // Start off-screen to the right...
+        section.style.transform = 'translateX(100%)';
+        // ...and slide in after a slight delay.
+        setTimeout(() => {
+          section.style.transform = 'translateX(0)';
+        }, 50);
       } else {
         section.classList.remove('active');
         section.style.transform = 'translateX(100%)';
