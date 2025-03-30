@@ -1,3 +1,4 @@
+/* Base */
 html, body {
   height: 100%;
   margin: 0;
@@ -5,7 +6,7 @@ html, body {
   font-family: Menlo, Monaco, "Courier New", monospace;
 }
 
-/* Terminal Styles (unchanged) */
+/* Terminal Styles */
 .terminal-wrapper {
   display: flex;
   align-items: center;
@@ -20,6 +21,8 @@ html, body {
   box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
   overflow: hidden;
   animation: terminalLaunch 0.8s ease-out forwards;
+  position: relative;
+  z-index: 1; /* Ensure terminal sits above background */
 }
 
 .terminal-header {
@@ -108,6 +111,22 @@ html, body {
   100% { transform: scale(1); }
 }
 
+/* Terminal Close Animation */
+@keyframes terminalClose {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+}
+
+.terminal-close {
+  animation: terminalClose 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
 /* Projects Page Slider Styles */
 .projects-container {
   width: 100%;
@@ -115,6 +134,11 @@ html, body {
   margin: 0;
   padding: 0;
   position: relative;
+  transition: opacity 0.5s ease-in;
+}
+
+.projects-container.loaded {
+  opacity: 1;
 }
 
 .projects-heading {
@@ -141,7 +165,7 @@ html, body {
   transition: transform 0.5s ease-in-out;
 }
 
-/* By default, non-active cards are off-screen to the right */
+/* Non-active cards are off-screen to the right */
 .project-section:not(.active) {
   transform: translateX(100%);
 }
@@ -152,7 +176,7 @@ html, body {
   z-index: 2;
 }
 
-/* When sliding out, the card moves off-screen */
+/* Sliding animations */
 .project-section.slide-out-left {
   transform: translateX(-100%);
   z-index: 1;
@@ -162,7 +186,7 @@ html, body {
   z-index: 1;
 }
 
-/* Unique Gradient Backgrounds */
+/* Unique Gradient Backgrounds for Projects */
 #project-1 {
   background: linear-gradient(45deg, #ff9a9e, #fad0c4);
 }
@@ -205,17 +229,45 @@ html, body {
   border-radius: 4px;
 }
 
-@keyframes terminalClose {
-  0% {
-    transform: scale(1);
-    opacity: 1;
-  }
-  100% {
-    transform: scale(0.8);
-    opacity: 0;
-  }
+/* Animated Full-Screen Gradient Background */
+.background-animation {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0; /* Sits behind the terminal */
+  background: linear-gradient(45deg, #1e3c72, #2a5298, #1e3c72, #2a5298);
+  background-size: 400% 400%;
+  animation: gradientShift 20s ease infinite;
 }
 
-.terminal-close {
-  animation: terminalClose 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+/* Keyframes for the gradient animation */
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Floating Shapes */
+.floating-shape {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  filter: blur(2px);
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Keyframes for floating shapes */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+.homepage-container {
+  position: relative;
+  height: 100vh;
+  width: 100%;
 }
