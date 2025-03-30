@@ -204,3 +204,18 @@ html, body {
   cursor: pointer;
   border-radius: 4px;
 }
+
+@keyframes terminalClose {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+}
+
+.terminal-close {
+  animation: terminalClose 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}

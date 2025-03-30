@@ -3,13 +3,13 @@ import "controllers"
 import Typed from "typed.js";
 
 document.addEventListener("turbo:load", () => {
-  // Terminal & Typed.js functionality (for the homepage)
+  // Homepage Terminal & Typed.js functionality
   const typingContainer = document.getElementById('typing-container');
   if (typingContainer) {
     const terminalOutput = document.getElementById('terminal-output');
     const commandLineContainer = document.getElementById('command-line-container');
     const commandInput = document.getElementById('command-input');
-  
+
     const introOptions = {
       strings: ["A Software Developer, a Maths Graduate, and most importantly, someone who loves to learn."],
       typeSpeed: 20,
@@ -27,13 +27,11 @@ document.addEventListener("turbo:load", () => {
               event.preventDefault();
               const rawInput = commandInput.value;
               const inputValue = rawInput.trim().toLowerCase();
-              
               if (terminalOutput) {
                 const commandEcho = document.createElement('p');
                 commandEcho.textContent = `> ${rawInput}`;
                 terminalOutput.appendChild(commandEcho);
               }
-              
               commandInput.value = "";
               let responseText = "";
               if (inputValue === "y") {
@@ -43,14 +41,14 @@ document.addEventListener("turbo:load", () => {
                   responseLine.textContent = responseText;
                   terminalOutput.appendChild(responseLine);
                 }
-                // Trigger fade-out transition on the homepage container
+                // Instead of just fading out, trigger the terminal close animation.
                 const terminalContainer = document.getElementById('terminal-container');
                 if (terminalContainer) {
-                  terminalContainer.classList.add('fade-out');
+                  terminalContainer.classList.add('terminal-close');
                 }
-                // Redirect after fade-out animation
                 setTimeout(() => {
-                  Turbo.visit("/projects");
+                  // Use full reload to avoid Turbo caching issues.
+                  window.location.href = "/projects";
                 }, 1000);
               } else if (inputValue === "n") {
                 responseText = "No worries, feel free to explore.";
@@ -73,21 +71,36 @@ document.addEventListener("turbo:load", () => {
         }
       }
     };
-  
+
     new Typed('#typing-container', introOptions);
+
+    // Add a listener so that whenever we leave the homepage (any Turbo navigation),
+    // we play the terminal closing animation.
+    let terminalIsClosing = false;
+    document.addEventListener("turbo:before-visit", (event) => {
+      const terminalContainer = document.getElementById('terminal-container');
+      // Only do this if the terminal container exists and we haven't already started closing.
+      if (terminalContainer && !terminalIsClosing) {
+        event.preventDefault();
+        terminalIsClosing = true;
+        terminalContainer.classList.add('terminal-close');
+        // In your event handler for leaving the homepage:
+        setTimeout(() => {
+          window.location.href = event.detail.url;
+        }, 500);
+
+      }
+    });
   }
 
-  // Projects Page Slider Navigation (only runs on pages with .project-section)
+  // Projects Slider Navigation (runs only if project sections exist)
   const projectSections = document.querySelectorAll('.project-section');
   if (projectSections.length > 0) {
     let currentIndex = 0;
     const total = projectSections.length;
-    
-    // Navigation buttons
     const nextBtn = document.querySelector('.next-btn');
     const prevBtn = document.querySelector('.prev-btn');
-    
-    // Helper to update button visibility
+
     function updateNavButtons() {
       if (prevBtn) {
         prevBtn.style.display = currentIndex === 0 ? "none" : "block";
@@ -96,14 +109,13 @@ document.addEventListener("turbo:load", () => {
         nextBtn.style.display = currentIndex === total - 1 ? "none" : "block";
       }
     }
-    
-    // Initialize: Animate the first project card in from the right.
+
+    // Initialize slider: first project is active.
     projectSections.forEach((section, idx) => {
       if (idx === 0) {
         section.classList.add('active');
-        // Start off-screen to the right...
+        // Start off-screen to the right.
         section.style.transform = 'translateX(100%)';
-        // ...and slide in after a slight delay.
         setTimeout(() => {
           section.style.transform = 'translateX(0)';
         }, 50);
@@ -112,60 +124,51 @@ document.addEventListener("turbo:load", () => {
         section.style.transform = 'translateX(100%)';
       }
     });
-    
+
     updateNavButtons();
-    
-    // Function to go to next project (if available)
+
     function goToNext() {
       if (currentIndex < total - 1) {
         const currentSection = projectSections[currentIndex];
         currentSection.classList.remove('active');
         currentSection.classList.add('slide-out-left');
         currentSection.style.transform = 'translateX(-100%)';
-        
+
         const nextIndex = currentIndex + 1;
         const nextSection = projectSections[nextIndex];
         nextSection.classList.remove('slide-out-left', 'slide-out-right');
         nextSection.classList.add('active');
-        void nextSection.offsetWidth; // Force reflow for transition
+        void nextSection.offsetWidth; // Force reflow.
         nextSection.style.transform = 'translateX(0)';
-        
         currentIndex = nextIndex;
         updateNavButtons();
       }
     }
-    
-    // Function to go to previous project (if available)
+
     function goToPrev() {
       if (currentIndex > 0) {
         const currentSection = projectSections[currentIndex];
         currentSection.classList.remove('active');
         currentSection.classList.add('slide-out-right');
         currentSection.style.transform = 'translateX(100%)';
-        
+
         const prevIndex = currentIndex - 1;
         const prevSection = projectSections[prevIndex];
         prevSection.classList.remove('slide-out-left', 'slide-out-right');
         prevSection.classList.add('active');
         void prevSection.offsetWidth;
         prevSection.style.transform = 'translateX(0)';
-        
         currentIndex = prevIndex;
         updateNavButtons();
       }
     }
-    
-    // Next button event listener
+
     if (nextBtn) {
       nextBtn.addEventListener('click', goToNext);
     }
-    
-    // Prev button event listener
     if (prevBtn) {
       prevBtn.addEventListener('click', goToPrev);
     }
-    
-    // Arrow key navigation for slider
     document.addEventListener('keydown', (e) => {
       if (e.key === "ArrowRight" && nextBtn && nextBtn.style.display !== "none") {
         goToNext();
