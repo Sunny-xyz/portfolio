@@ -5,6 +5,7 @@ html, body {
   font-family: Menlo, Monaco, "Courier New", monospace;
 }
 
+/* Terminal Styles (existing) */
 .terminal-wrapper {
   display: flex;
   align-items: center;
@@ -18,6 +19,7 @@ html, body {
   border-radius: 8px;
   box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
   overflow: hidden;
+  animation: terminalLaunch 0.8s ease-out forwards;
 }
 
 .terminal-header {
@@ -72,7 +74,6 @@ html, body {
   font-size: 20px;
 }
 
-/* Command-line container styling */
 #command-line-container {
   margin-top: 16px;
   display: flex;
@@ -93,7 +94,6 @@ html, body {
   font-family: inherit;
 }
 
-/* Optional custom blinking cursor styling */
 #custom-cursor {
   position: absolute;
   width: 2px;
@@ -126,7 +126,57 @@ html, body {
   }
 }
 
-.terminal {
-  /* Other existing styles... */
-  animation: terminalLaunch 0.8s ease-out forwards;
+/* Projects Page Styling */
+.projects-container {
+  width: 100%;
+  overflow-x: hidden;
+  background: #d3d3d3;
+  padding: 0;
+  margin: 0;
+}
+
+.projects-heading {
+  text-align: center;
+  padding: 2rem 0;
+  font-size: 3rem;
+  color: #333;
+}
+
+.project-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out, background-position 0.5s ease-out;
+  background-size: 200% 200%;
+  background-position: 50% 50%;
+}
+
+.project-section.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Each project gets a different gradient */
+#project-1 {
+  background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+}
+
+#project-2 {
+  background: linear-gradient(45deg, #a18cd1, #fbc2eb);
+}
+
+#project-3 {
+  background: linear-gradient(45deg, #ffecd2, #fcb69f);
+}
+
+/* Styling for the project content */
+.project-content {
+  background: rgba(255, 255, 255, 0.8);
+  padding: 2rem;
+  border-radius: 8px;
+  text-align: center;
+  max-width: 600px;
 }
